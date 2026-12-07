@@ -1,0 +1,5 @@
+{
+  "version": "2026.12.08-rc1",
+  "baseCommit": "a81b5528381bc28c670ff604344b287ae93fdd18",
+  "status": "release candidate; GDS browser port and public deployment blocked"
+}
