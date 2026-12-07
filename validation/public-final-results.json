@@ -1,0 +1,154 @@
+{
+  "base": "https://yuyuehai.github.io/panel-lite-image-preprocessor",
+  "results": [
+    {
+      "name": "首页卡片、390/768/1560布局、深链接刷新与返回",
+      "pass": true,
+      "detail": {
+        "cards": 3,
+        "placeholders": 3
+      }
+    },
+    {
+      "name": "预处理器导入、真实四角ROI、处理、结果切换及PNG导出",
+      "pass": true,
+      "detail": {
+        "width": 209,
+        "height": 167,
+        "roi": [
+          [
+            3.9999968669208057,
+            4.9999986919236745
+          ],
+          [
+            214.00000093298937,
+            7.0000008920134835
+          ],
+          [
+            211.00000827082474,
+            172.99999556199649
+          ],
+          [
+            5.999999067010615,
+            170.00000289983186
+          ]
+        ],
+        "sha256": "423017864cfdbc6d3b24b95b07a1c82d71cdcb6de507664f25f4fd2023a47a0e"
+      }
+    },
+    {
+      "name": "Studio项目恢复、画布交互、分析及保存恢复",
+      "pass": true,
+      "detail": {
+        "stats": "正常\n高清\n机器可读 CSV\n本地语言报告 CSV\n导出此表 · PNG\n导出此表 · CSV\n选中区域\tN\t平均值 (μm)\t总体方差 (μm²)\tσ (μm)\tΔ (μm)\t最小值 (μm)\t最大值 (μm)\t状态\n正面\t20\t11.700\t1.27000\t1.127\t3.400\t10.000\t13.400\tComplete\n背面\t20\t21.700\t1.27000\t1.127\t3.400\t20.000\t23.400\tComplete",
+        "inputs": [
+          {
+            "id": "studioProjectFile",
+            "accept": ".json"
+          },
+          {
+            "id": "groupFile",
+            "accept": ".json"
+          },
+          {
+            "id": "",
+            "accept": ".json,.xlsx"
+          },
+          {
+            "id": "",
+            "accept": ".json"
+          },
+          {
+            "id": "photoJSONFile",
+            "accept": ".json,application/json"
+          },
+          {
+            "id": "dieLayoutFile",
+            "accept": ".csv,.tsv"
+          },
+          {
+            "id": "dieMeasurementFile",
+            "accept": ".csv,.tsv"
+          },
+          {
+            "id": "",
+            "accept": ".xlsx,.xls,.xlsm"
+          },
+          {
+            "id": "",
+            "accept": ".json,application/json"
+          },
+          {
+            "id": "",
+            "accept": "image/png"
+          },
+          {
+            "id": "",
+            "accept": ".json"
+          },
+          {
+            "id": "",
+            "accept": ".json"
+          },
+          {
+            "id": "ij7OpenProject",
+            "accept": ".json"
+          },
+          {
+            "id": "ij7Files",
+            "accept": ".jpg,.jpeg,.png,image/jpeg,image/png"
+          },
+          {
+            "id": "ij7Replace",
+            "accept": ".jpg,.jpeg,.png,image/jpeg,image/png"
+          },
+          {
+            "id": "v5HeatmapFile",
+            "accept": ".csv,.json,text/csv,application/json"
+          },
+          {
+            "id": "flowFiles",
+            "accept": "image/*"
+          },
+          {
+            "id": "",
+            "accept": ".json"
+          }
+        ],
+        "roundtrip": true
+      }
+    },
+    {
+      "name": "GDS导入/单位/边界/阵列/Cell/图层/测距/缩放/平移/三维/导出",
+      "pass": true,
+      "detail": {
+        "polygons": 16,
+        "instances": 8,
+        "bbox": [
+          [
+            0,
+            0
+          ],
+          [
+            90,
+            46
+          ]
+        ],
+        "unit": 0.000001,
+        "precision": 1e-9,
+        "meshes": 16,
+        "measurement": "滚轮缩放 · 拖动平移 · 两点测距"
+      }
+    },
+    {
+      "name": "隐藏目录隔离及禁用外网后完成操作",
+      "pass": true,
+      "detail": {
+        "errors": 0,
+        "external": 0
+      }
+    }
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,272 @@
+{
+  "deploymentCommit": "1d5e5ff6875e953c5dfe1eedb5570c3d33d3d633",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/.nojekyll",
+      "anonymous": true
+    },
+    {
+      "path": "hub.css",
+      "bytes": 3126,
+      "sha256": "250e20e32c34905af033bccd2d0bda46e14bc41f201ffdbf856ccba3ed789413",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/hub.css",
+      "anonymous": true
+    },
+    {
+      "path": "hub.js",
+      "bytes": 1089,
+      "sha256": "b6a91a28789186b9af0e30dcb637a631e192e7807dc7eae50468658f66b5e613",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/hub.js",
+      "anonymous": true
+    },
+    {
+      "path": "index.html",
+      "bytes": 2806,
+      "sha256": "678c3653f8159010f177142a8050e228d761ffd0c44e6188f539b07715f6c267",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/index.html",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/bridge.js",
+      "bytes": 2627,
+      "sha256": "3a8de3b89216f0992a29d940d1f3801ef1af2530a12e9304bf69161a790c20a4",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/bridge.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/BUILD-MANIFEST.json",
+      "bytes": 2066,
+      "sha256": "baf4c534908f324d65d1a41df7aaff8bd316132b5f347bae743de35400428755",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/BUILD-MANIFEST.json",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/gds-worker.js",
+      "bytes": 2745,
+      "sha256": "663c61d63bef9d95caf1db8c6665cacb1409895189583101a1c98b24538f7a48",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/gds-worker.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/index.html",
+      "bytes": 3341,
+      "sha256": "93fb1970db15cc5721c887e7b2f2c3ed0b763df547915198491995b57e086491",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/index.html",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/parser.py",
+      "bytes": 8405,
+      "sha256": "1f546466199264c350633517743ec4d8342355d13ebad319099ead2b06acb4ab",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/parser.py",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/samples/demo_layout.gds",
+      "bytes": 410,
+      "sha256": "dc633432bf3f9c176c4aab9654ef5d99962603fc7e4911846a780208ac3ff48e",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/samples/demo_layout.gds",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/samples/layer_stack.json",
+      "bytes": 485,
+      "sha256": "ef3ea47f982b2f483e8f09b556df256ae750f6abe10ce3deee0ad3ac34dc6600",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/samples/layer_stack.json",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/app.js",
+      "bytes": 13794,
+      "sha256": "4bc1649a2f30ef8e71208b8f6b1316aeb69f0886bd1b26dd3bb2875960d5cc44",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/app.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/preview3d.js",
+      "bytes": 2902,
+      "sha256": "ff3f94dc9b7a2e5234f3c74ea39dcdc0937d899b9e1f4c3914f8d4a058ed0073",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/preview3d.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/style.css",
+      "bytes": 4965,
+      "sha256": "58f98351951ea2340916fa697e43cd06fc9810d27f892aa894dd342958a5481d",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/style.css",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/vendor/OrbitControls.js",
+      "bytes": 32134,
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/vendor/OrbitControls.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/vendor/sha256.json",
+      "bytes": 364,
+      "sha256": "5fe14812c856cafe0f473ed77cbd9c69a7f749f5b24486307cdf0161750b29ed",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/vendor/sha256.json",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/vendor/THREE-LICENSE.txt",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/vendor/three.module.js",
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/vendor/three.module.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/static/vendor/versions.json",
+      "bytes": 129,
+      "sha256": "81e52ae67095d64a869f52bc1abc0e99d0cd1195fa6c2319906f365d69bc8bd4",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/static/vendor/versions.json",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/gdstk-1.0.2-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 321558,
+      "sha256": "93c6d43852d93951f0a53105eb74a078384da9e2d8a9798e940fecfe353bcf0f",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/gdstk-1.0.2-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 3109648,
+      "sha256": "3db3c4f3e0448f4d62a85c262692f1260ccd8a91335442bd2442f21ffeddb558",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/pyodide-lock.json",
+      "bytes": 109732,
+      "sha256": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/pyodide-lock.json",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/pyodide.asm.js",
+      "bytes": 1072977,
+      "sha256": "d95b16f8e3114c802ba89ef50f2727dd53ac253ed8c420a805261c5dfa73e0c0",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/pyodide.asm.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/pyodide.asm.wasm",
+      "bytes": 8645911,
+      "sha256": "bfc24d3d89379e529aabea84e989294cffa797adcdbf8ff74019e690a06488d9",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/pyodide.asm.wasm",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/pyodide.js",
+      "bytes": 17340,
+      "sha256": "23e89e2adb3efdbaaeb275977d797d91ada6c06d5f6fe38d341b5cc293cfef49",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/pyodide.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/python_stdlib.zip",
+      "bytes": 2416715,
+      "sha256": "9fb268300c752b54e507b196fcb753e7a15326971e192ebe0396e12778a0df84",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/python_stdlib.zip",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 836356,
+      "sha256": "aad97628f25075275538eb04c98dfd4bf539b5e499b8b73b31238ed4dd7b8904",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "anonymous": true
+    },
+    {
+      "path": "tools/gds-viewer/vendor/pyodide/THIRD-PARTY.txt",
+      "bytes": 34114,
+      "sha256": "8a45ef218e9c016e2666ff1a4a493c8896786bf931cab1dce3d0f5327f06506c",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/vendor/pyodide/THIRD-PARTY.txt",
+      "anonymous": true
+    },
+    {
+      "path": "tools/preprocessor/app.js",
+      "bytes": 11292,
+      "sha256": "9e68cd1e49590d4d5fcffad2986fdd3dadd00aa0bb3c5a668467ef9a26df2d3e",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/app.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/preprocessor/engine.js",
+      "bytes": 21239,
+      "sha256": "1bbc9b59fa467724fd89eb4d30914d377af5b597c64c9161072661e5ddc12871",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/engine.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/preprocessor/index.html",
+      "bytes": 7796,
+      "sha256": "0f18de5c065d1f4329088260b818edaf818fb9453cc33569cede03e08ec9239a",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/index.html",
+      "anonymous": true
+    },
+    {
+      "path": "tools/preprocessor/png.js",
+      "bytes": 2948,
+      "sha256": "1dd68784b4dde6c1d7fb4de85a5cff9cdd8aa2cbdb3d50f3e7b8beddf5a6e47d",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/png.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/preprocessor/README.md",
+      "bytes": 2758,
+      "sha256": "54ba6bd7af5c83ecfd4eafd8c5e2898f7d2ad67ea898d4ff1b00737b94807ee3",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/README.md",
+      "anonymous": true
+    },
+    {
+      "path": "tools/preprocessor/worker.js",
+      "bytes": 861,
+      "sha256": "5cf2175dd9c330c2f3a9132b9fe2b5afd482eba1d221bb429fbea0beb3487adb",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/worker.js",
+      "anonymous": true
+    },
+    {
+      "path": "tools/studio-v5/index.html",
+      "bytes": 639,
+      "sha256": "d7288f9fd75d53da8f2387a0a6d1f8ca05c13d288d394eec5ab85a6e3c6dde86",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/index.html",
+      "anonymous": true
+    },
+    {
+      "path": "tools/studio-v5/studio.html",
+      "bytes": 4419705,
+      "sha256": "cc26b3755ceac0dcffa4a4b468bde05440aab46217c5c1ac3f71676787c6d6fd",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/studio.html",
+      "anonymous": true
+    },
+    {
+      "path": "tools-config.js",
+      "bytes": 1506,
+      "sha256": "e6a5b607f62587ecf3e26bbe1ccd6592c3f6635e3711be5b1f649acfebbd84dc",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/tools-config.js",
+      "anonymous": true
+    },
+    {
+      "path": "VERSION.json",
+      "bytes": 294,
+      "sha256": "a22a243c49e7f7fb01e8da2703fe0cebf70ffa5071ecba42a919eac29a270daa",
+      "url": "https://yuyuehai.github.io/panel-lite-image-preprocessor/VERSION.json",
+      "anonymous": true
+    }
+  ],
+  "match": true
+}

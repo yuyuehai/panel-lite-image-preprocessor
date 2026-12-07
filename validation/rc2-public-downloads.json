@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Image_Preprocessor.zip",
+    "bytes": 32161,
+    "sha256": "19f7b8bea73cd253857a9763deb578c00505116fc07a97126aaeb4007d788e41",
+    "anonymous": true,
+    "zipCRC": true
+  },
+  {
+    "url": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Studio_V5.zip",
+    "bytes": 1446569,
+    "sha256": "0752ab280bb2264833e9173634891482e05c570d690bf260d7bc8bab38caad5f",
+    "anonymous": true,
+    "zipCRC": true
+  },
+  {
+    "url": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Lam_Panel_GDS_Viewer.zip",
+    "bytes": 28985638,
+    "sha256": "75caeb77f69b99a26a081bd88968c60836fd5f8a900d43d592390f74e30a6d8c",
+    "anonymous": true,
+    "zipCRC": true
+  },
+  {
+    "url": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Tools_Offline.zip",
+    "bytes": 30441522,
+    "sha256": "4b2b21ebcb082633c3abc686a61ddc96865ed7e1a21a6a44738f3a644c3faaa5",
+    "anonymous": true,
+    "zipCRC": true
+  }
+]
