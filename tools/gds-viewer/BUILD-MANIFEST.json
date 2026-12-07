@@ -1,0 +1,65 @@
+{
+  "application": "Lam Panel GDS Viewer browser edition",
+  "version": "2026.12.08-rc2",
+  "gdstk": {
+    "version": "1.0.2",
+    "upstreamCommit": "ee9c2b21bfbacb5bccf0cd9a67328c531aa58ee9",
+    "sourceModified": false
+  },
+  "runtime": {
+    "distribution": "Pyodide 0.28.2 release assets",
+    "reportedVersion": "0.28.0.dev0",
+    "abi": "2025_0",
+    "python": "3.13.2",
+    "numpy": "2.2.5",
+    "shapely": "2.0.7",
+    "geos": "3.12.1",
+    "emscripten": "4.0.9"
+  },
+  "nativeBaseline": {
+    "gdstk": "1.0.2",
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "parserSha256": "1f546466199264c350633517743ec4d8342355d13ebad319099ead2b06acb4ab",
+  "files": {
+    "gdstk-1.0.2-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 321558,
+      "sha256": "93c6d43852d93951f0a53105eb74a078384da9e2d8a9798e940fecfe353bcf0f"
+    },
+    "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 3109648,
+      "sha256": "3db3c4f3e0448f4d62a85c262692f1260ccd8a91335442bd2442f21ffeddb558"
+    },
+    "pyodide-lock.json": {
+      "bytes": 109732,
+      "sha256": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6"
+    },
+    "pyodide.asm.js": {
+      "bytes": 1072977,
+      "sha256": "d95b16f8e3114c802ba89ef50f2727dd53ac253ed8c420a805261c5dfa73e0c0"
+    },
+    "pyodide.asm.wasm": {
+      "bytes": 8645911,
+      "sha256": "bfc24d3d89379e529aabea84e989294cffa797adcdbf8ff74019e690a06488d9"
+    },
+    "pyodide.js": {
+      "bytes": 17340,
+      "sha256": "23e89e2adb3efdbaaeb275977d797d91ada6c06d5f6fe38d341b5cc293cfef49"
+    },
+    "python_stdlib.zip": {
+      "bytes": 2416715,
+      "sha256": "9fb268300c752b54e507b196fcb753e7a15326971e192ebe0396e12778a0df84"
+    },
+    "shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl": {
+      "bytes": 836356,
+      "sha256": "aad97628f25075275538eb04c98dfd4bf539b5e499b8b73b31238ed4dd7b8904"
+    },
+    "THIRD-PARTY.txt": {
+      "bytes": 34114,
+      "sha256": "8a45ef218e9c016e2666ff1a4a493c8896786bf931cab1dce3d0f5327f06506c"
+    }
+  }
+}
