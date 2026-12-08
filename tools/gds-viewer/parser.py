@@ -7,12 +7,13 @@ import struct
 import sys
 import warnings
 import gdstk
+import numpy as np
 from shapely import make_valid, union_all
 from shapely.geometry import Polygon
 from shapely.geometry.polygon import orient
 
 MAX_ELEMENTS = int(os.getenv('GDS_MAX_ELEMENTS', '100000'))
-MAX_VERTICES = int(os.getenv('GDS_MAX_VERTICES', '1000000'))
+MAX_VERTICES = int(os.getenv('GDS_MAX_VERTICES', '10000000'))
 MAX_DEPTH = 64
 
 def inspect_records(path):
@@ -112,6 +113,11 @@ def parse(path, selected=None):
     logs.append('展开：由 gdstk 应用 SREF/AREF、镜像、旋转与缩放')
     polygons = cell.get_polygons(apply_repetitions=True, include_paths=True, depth=None)
     labels = cell.get_labels(apply_repetitions=True, depth=None)
+    total_vertices = sum(len(p.points) for p in polygons)
+    if total_vertices > MAX_VERTICES or len(polygons) + len(labels) > MAX_ELEMENTS:
+        raise ValueError('转换后的几何超出限制，请拆分文件')
+    compact = total_vertices > 250000
+    templates = {}
     groups = {}
     vertices = 0
     logs.append('转换：Path 宽度/端部转面；修复 GDS 钥匙孔轮廓为外环和内孔')
@@ -120,18 +126,45 @@ def parse(path, selected=None):
         if vertices > MAX_VERTICES or len(polygons)+len(labels) > MAX_ELEMENTS:
             raise ValueError('转换后的几何超出限制，请拆分文件')
         coords = p.points * scale
-        if not all(math.isfinite(float(x)) for point in coords for x in point):
+        if not np.isfinite(coords).all():
             raise ValueError('几何包含非有限坐标')
-        geom = make_valid(Polygon(coords))
         key = f'{p.layer}:{p.datatype}'
         group = groups.setdefault(key, {'key': key, 'kind': 'geometry', 'layer': p.layer, 'datatype': p.datatype,
                                         'count': 0, 'area_sum_um2': 0, 'shapes': [], '_geoms': []})
         group['count'] += 1
         group['area_sum_um2'] += float(p.area()) * scale**2
+        if compact:
+            # Repeated translated contours share one Path2D / instanced mesh.
+            # Quantization is only a cache lookup; verify the actual coordinates
+            # at 1e-6 of the database grid before sharing a template.
+            origin = coords[0]
+            normalized = coords - origin
+            lookup = (key, np.round(normalized / max(tolerance * .001, 1e-15)).tobytes())
+            cached = templates.get(lookup)
+            if cached is not None and not np.allclose(normalized, cached[0], atol=max(tolerance * 1e-6, 1e-15), rtol=0):
+                lookup = (key, normalized.tobytes())
+                cached = templates.get(lookup)
+            if cached is None:
+                geom = make_valid(Polygon(normalized))
+                shapes = rings(geom)
+                for shape in shapes:
+                    shape['placements'] = []
+                    shape['bounds'] = list(Polygon(shape['outer'], shape['holes']).bounds)
+                group['shapes'].extend(shapes)
+                cached = (normalized, shapes)
+                templates[lookup] = cached
+            for shape in cached[1]:
+                shape['placements'].append(origin.tolist())
+            continue
+        geom = make_valid(Polygon(coords))
         group['shapes'].extend(rings(geom))
         group['_geoms'].append(geom)
     for group in groups.values():
         geoms = group.pop('_geoms')
+        if compact:
+            group['union_area_um2'] = None
+            group['union_status'] = 'not_computed_large_layout'
+            continue
         merged = union_all(geoms, grid_size=tolerance)
         group['union_area_um2'] = merged.area
     out_labels = []
@@ -147,10 +180,15 @@ def parse(path, selected=None):
                                   'rotation_rad': r.rotation, 'magnification': r.magnification, 'x_reflection': r.x_reflection}
                                  for r in c.references]} for c in lib.cells]
     notices.append('Label 按 texttype 独立控制，文字以屏幕字号示意，不计入面积；材料名称不进行物理求解。')
+    if compact:
+        notices.append('大型版图使用重复轮廓实例化绘制，保留全部图形与工程坐标；为避免耗时布尔运算，并集面积未计算，面积之和仍完整统计。')
+        notices.append('总览中小于 3 像素的轮廓使用包围框标记，放大后显示原始轮廓和空洞；统计与测距仍使用原始工程坐标。')
     return {'library': lib.name, 'unit_m': lib.unit, 'precision_m': lib.precision, 'coordinate_unit': 'um',
             'cell_count': len(cells), 'cells': hierarchy, 'top_cells': tops, 'selected_cell': selected,
             'bbox_um': None if bbox is None else [[float(x)*scale for x in point] for point in bbox],
             'polygon_count': len(polygons), 'label_count': len(labels), 'expanded_instances': memo[selected][2],
+            'rendering': {'compact': compact, 'vertices': total_vertices,
+                          'unique_shapes': sum(len(g['shapes']) for g in groups.values())},
             'groups': list(groups.values()), 'labels': out_labels, 'warnings': list(dict.fromkeys(notices)),
             'logs': logs + ['解析完成：等待浏览器绘制']}
 

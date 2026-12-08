@@ -46,6 +46,9 @@ self.onmessage=async({data})=>{
     self.postMessage({type:'result',requestId:data.requestId,data:out});
   }catch(error){
     try{py?.FS.unlink('/candidate.gds')}catch{}
-    self.postMessage({type:'error',requestId:data.requestId,error:String(error.message||error)});
+    let message=String(error.message||error);
+    const validation=message.match(/(?:^|\n)(?:ValueError|RuntimeError): ([^\n]+)\s*$/);
+    if(validation)message=validation[1];
+    self.postMessage({type:'error',requestId:data.requestId,error:message});
   }
 };
