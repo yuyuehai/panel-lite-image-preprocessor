@@ -1,2 +1,63 @@
 'use strict';
-for(const t of window.PANEL_TOOLS){const card=document.createElement('article');card.className='card';const icon=document.createElement('div');icon.className='icon';icon.textContent=t.icon;card.append(icon);const status=document.createElement('span');status.className='status';status.textContent=t.version;card.append(status);const h=document.createElement('h2');h.textContent=t.name;card.append(h);const desc=document.createElement('p');desc.textContent=t.description;card.append(desc);const actions=document.createElement('div');actions.className='actions';const online=document.createElement('a');online.className='button primary';online.textContent=t.available?(t.download?'在线使用 ↗':'打开工具 ↗'):'运行说明';online.href=t.url;actions.append(online);const dl=document.createElement('a');dl.className='button';dl.textContent='下载到本地 ↓';dl.href=(t.download||'').startsWith('https://')?t.download:'downloads/'+t.download;dl.download=t.download;if(t.download)actions.append(dl);card.append(actions);document.getElementById('tools').append(card)}
+const hubMessages={
+  language:['语言','言語','Language'],
+  workspace:['工程工具集','エンジニアリングツール','ENGINEERING WORKSPACE'],
+  collection:['PANEL LITE / 工具中心','PANEL LITE / ツール一覧','PANEL LITE / TOOL COLLECTION'],
+  intro:['从图像预处理到面板工作区，再到GDS版图查看。','画像の前処理、パネル作業、GDSレイアウト表示まで。','From image preprocessing and panel workspaces to GDS layout viewing.'],
+  introDetail:['选择工具，在浏览器中开始工作。','ツールを選び、ブラウザーで作業を始めます。','Choose a tool and start working in your browser.'],
+  downloadAll:['↓ 下载离线工具包','↓ オフラインツール一式を保存','↓ Download Offline Tools'],
+  releaseNote:['离线包 2026.12.08-rc2 · 含Windows启动说明','オフライン版 2026.12.08-rc2 · Windows起動手順付き','Offline package 2026.12.08-rc2 · Windows instructions included'],
+  toolList:['工具列表','ツール一覧','Available tools'],
+  future:['更多工具，逐步接入','ツールを順次追加予定','More tools, added over time'],
+  comingSoon:['即将上线','近日公開','Coming soon'],
+  slot04:['工具扩展位 04','追加ツール 04','Tool slot 04'],
+  slot05:['工具扩展位 05','追加ツール 05','Tool slot 05'],
+  slot06:['工具扩展位 06','追加ツール 06','Tool slot 06'],
+  onlineLabel:['在线使用：','オンライン利用：','Online use: '],
+  onlineNotice:['预处理器与GDS Viewer支持中文、日本語和English。GDS首次使用需加载浏览器运行时，然后在本机解析版图。','前処理ツールとGDS Viewerは中国語・日本語・英語に対応しています。GDSの初回利用時にブラウザー実行環境を読み込み、その後は端末内でレイアウトを解析します。','The preprocessor and GDS Viewer support Chinese, Japanese and English. GDS loads its browser runtime on first use, then parses layouts on your device.'],
+  privacyLabel:['数据处理：','データの処理：','Data handling: '],
+  privacyNotice:['图片和GDS版图在本机浏览器处理，不上传到远程解析服务。托管平台仅提供程序文件。','画像とGDSレイアウトは端末のブラウザー内で処理し、外部の解析サービスには送信しません。ホスティングサービスはプログラムファイルを配信します。','Images and GDS layouts are processed in your browser, without uploading them to a remote parsing service. The hosting platform serves the application files.'],
+  localLabel:['离线使用：','オフライン利用：','Offline use: '],
+  localNotice:['离线包版本为2026.12.08-rc2。解压后运行START.bat；GDS本地服务需要Python及相关依赖。在线界面更新独立发布。','オフライン版は2026.12.08-rc2です。展開後にSTART.batを実行してください。GDSのローカルサービスにはPythonと依存パッケージが必要です。オンライン画面の更新は別途公開されます。','The offline package is version 2026.12.08-rc2. Extract it and run START.bat; the local GDS service requires Python and its dependencies. Online interface updates are published separately.'],
+  footer:['Lam Panel · 工具中心 · 离线包 2026.12.08-rc2','Lam Panel · ツール一覧 · オフライン版 2026.12.08-rc2','Lam Panel · Tool collection · Offline package 2026.12.08-rc2'],
+  online:['在线使用 ↗','ブラウザーで開く ↗','Open Online ↗'],
+  instructions:['运行说明','利用手順','Instructions'],
+  download:['下载到本地 ↓','端末に保存 ↓','Download Locally ↓'],
+  'version-preprocessor':['V2.2 · 中日英网页版','V2.2 · 中国語・日本語・英語','V2.2 · Chinese / Japanese / English'],
+  'description-preprocessor':['导入图片，设置四角ROI，进行透视矫正与图像预处理。切换灰度／二值结果并导出完整尺寸PNG。','画像を読み込み、四隅ROIを指定して透視補正と前処理を行います。階調・二値画像を切り替え、原寸のPNGを保存できます。','Import an image, select its four-corner ROI, and apply perspective correction and preprocessing. Switch grayscale or binary results and export a full-size PNG.'],
+  'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
+  'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
+  'version-gds-viewer':['浏览器版 · 中日英界面','ブラウザー版 · 中国語・日本語・英語','Browser edition · Chinese / Japanese / English'],
+  'description-gds-viewer':['在浏览器Worker中用原版gdstk解析GDSII，查看Cell层级、图层、二维测距和三维层叠。切换语言保留版图及视角，文件不上传。','ブラウザーWorker内のgdstkでGDSIIを解析します。セル階層、レイヤー、2D測距、3D積層を表示し、言語を切り替えてもレイアウトと視点を保持します。ファイルは送信されません。','Parse GDSII with upstream gdstk in a browser worker. Explore cell hierarchies, layers, 2D measurements and 3D stacks. Language switching preserves the layout and view; files stay on your device.'],
+  meta:['Lam Panel 工具中心：图片预处理、Studio V5 与 GDS Viewer。','Lam Panel ツール一覧：画像前処理、Studio V5、GDS Viewer。','Lam Panel tools: Image Preprocessor, Studio V5 and GDS Viewer.']
+};
+let hubLocale='zh';
+try{const saved=localStorage.getItem('lam-panel-language');if(['zh','ja','en'].includes(saved))hubLocale=saved}catch(_){}
+const hubText=key=>hubMessages[key]?.[{zh:0,ja:1,en:2}[hubLocale]]??key;
+function createCards(){
+  for(const tool of window.PANEL_TOOLS){
+    const card=document.createElement('article');card.className='card';card.dataset.tool=tool.id;
+    const icon=document.createElement('div');icon.className='icon';icon.textContent=tool.icon;card.append(icon);
+    const version=document.createElement('span');version.className='status';version.dataset.i18n='version-'+tool.id;card.append(version);
+    const title=document.createElement('h2');title.textContent=tool.name;card.append(title);
+    const description=document.createElement('p');description.dataset.i18n='description-'+tool.id;card.append(description);
+    const actions=document.createElement('div');actions.className='actions';
+    const online=document.createElement('a');online.className='button primary';online.dataset.i18n=tool.available?'online':'instructions';online.href=tool.url;actions.append(online);
+    if(tool.download){const download=document.createElement('a');download.className='button';download.dataset.i18n='download';download.href=tool.download.startsWith('https://')?tool.download:'downloads/'+tool.download;download.download=tool.download;actions.append(download)}
+    card.append(actions);document.getElementById('tools').append(card);
+  }
+}
+function renderHub(){
+  document.documentElement.lang={zh:'zh-CN',ja:'ja',en:'en'}[hubLocale];
+  document.querySelectorAll('[data-i18n]').forEach(element=>element.textContent=hubText(element.dataset.i18n));
+  document.querySelectorAll('[data-i18n-aria]').forEach(element=>element.setAttribute('aria-label',hubText(element.dataset.i18nAria)));
+  document.querySelector('meta[name="description"]').content=hubText('meta');
+  const select=document.getElementById('hub-language');select.value=hubLocale;select.setAttribute('aria-label',hubText('language'));
+}
+createCards();renderHub();
+document.getElementById('hub-language').onchange=event=>{
+  if(!['zh','ja','en'].includes(event.target.value))return;
+  hubLocale=event.target.value;
+  try{localStorage.setItem('lam-panel-language',hubLocale);localStorage.setItem('panelLite.interfaceLanguage',{zh:'zh-CN',ja:'ja',en:'en'}[hubLocale])}catch(_){}
+  renderHub();
+};
