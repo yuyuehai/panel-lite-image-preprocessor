@@ -1,58 +1,92 @@
 # Panel Lite Tools · Lam Panel
 
-2026.12.08-rc2。工具中心：https://yuyuehai.github.io/panel-lite-image-preprocessor/
+[Open the Tool Center](https://yuyuehai.github.io/panel-lite-image-preprocessor/)
 
-| 工具 | 在线入口 | 功能与运行方式 |
+Browser-based tools for image preprocessing, panel analysis, and GDSII layout viewing. The online Image Preprocessor, GDS Viewer, and Tool Center support Chinese, Japanese, and English.
+
+The downloadable offline release is **2026.12.08-rc2**. Online interface updates are published separately from the offline packages.
+
+## Online tools
+
+| Tool | Open online | Features |
 |---|---|---|
-| Image Preprocessor V2.2 | [打开](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | 浏览器内四角 ROI、透视校正、预处理、结果切换、完整尺寸 8-bit PNG 导出 |
-| Panel Lite Studio V5 InteractionFixed | [打开](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | 原版完整分析工作区、画布、项目导入与导出；原始 HTML 字节未修改 |
-| Lam Panel GDS Viewer 浏览器版 | [打开](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | Worker 中运行原版 gdstk Python 扩展与原解析模块；二维版图/测距、Cell/图层、三维层叠和配置导出 |
+| Image Preprocessor V2.2 | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | Four-corner ROI selection, perspective correction, image preprocessing, grayscale/binary views, and full-size, single-channel 8-bit PNG export. |
+| Panel Lite Studio V5 InteractionFixed | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | The existing analysis workspace, canvas interaction, and project import/export. Its original application HTML is preserved inside a separate navigation shell. |
+| Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII parsing with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
 
-三个在线工具均无需访问者安装 Python、登录 GitHub 或启动本地计算服务。所有运行资源同站点托管，无外部 CDN、遥测或文件上传接口。初次 GDS 使用需加载约 17 MB 的运行资源；版图字节只进入本机 Worker 内存。
+The online tools require no Python installation, GitHub sign-in, or local computation server. Application resources are hosted on the same site, without an external CDN, application telemetry, or a remote file-upload service. The GDS Viewer downloads its WebAssembly runtime on first use; layout bytes are processed in the browser worker.
 
-## 下载与本地启动
+### Language selection
 
-[rc2 Release](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/tag/v2026.12.08-rc2)：
+Use the top-right selector to choose Chinese, Japanese, or English. The browser remembers the selected language.
 
-- [Panel_Lite_Image_Preprocessor.zip](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Image_Preprocessor.zip)
-- [Panel_Lite_Studio_V5.zip](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Studio_V5.zip)
-- [Lam_Panel_GDS_Viewer.zip](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Lam_Panel_GDS_Viewer.zip)
-- [Panel_Lite_Tools_Offline.zip](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Tools_Offline.zip)
+- **Image Preprocessor:** switching language preserves the imported image, ROI, parameters, active view, and processed results. Each processing run starts from the original imported image.
+- **GDS Viewer:** switching language preserves the loaded layout, selected cell, layer visibility/colors/opacity, measurement points, 2D view, 3D camera, and layer-stack settings.
+- **Tool Center:** tool descriptions, navigation, and online/offline instructions change with the selected language.
 
-先解压到可写目录，不要在 ZIP 内运行。路径可含中文、空格、括号。
+File names, cell names, and GDS label text retain their original content.
 
-- **预处理器 / Studio 独立包**：预装 Python，运行 `START.bat`。预处理器 Worker 需要 HTTP，不要双击 index.html。
-- **GDS / 合集默认稳定本地模式**：Windows x64 + Python 3.14 x64。先运行 `SETUP_GDS.bat`，再运行 `START.bat`。包内 Windows wheel 支持 `--no-index` 离线安装；Python 本身不随包提供。
-- **GDS / 合集浏览器模式**：运行 `START_BROWSER.bat`，Python 标准库仅托管静态文件。解析使用浏览器 WASM Worker，没有本地计算 API，不需安装 GDS Python 依赖。仍需预装 Python 来启动静态文件服务；不是免安装 EXE。
-- 服务只监听 `127.0.0.1:8765`、限定在解压目录，Ctrl+C 停止。端口冲突可用 `python server.py 8766`；浏览器模式先设置 `PANEL_BROWSER_ONLY=1`。
-- 稳定 Python 模式将成功导入的 GDS 保存在 `runtime/gds-viewer/storage`，停服后可清理。浏览器模式仅在内存保留当前成功文件，刷新即清除。
-- 独立包仅显示包内工具，合集包含三个工具；都不递归包含 downloads。当前仅在 Windows x64 / Chrome 实机验证。
+## Downloads and local startup
 
-## GDS 解析范围和版本
+Download the [2026.12.08-rc2 release](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/tag/v2026.12.08-rc2):
 
-保留原 GDSII 单位换算、layer/datatype、label/texttype、Cell 层级、SREF/AREF、镜像/旋转/缩放、Path、多边形和孔洞、缩放/平移/测距、三维层叠配置及其导入/导出。
+- [Image Preprocessor ZIP](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Image_Preprocessor.zip)
+- [Panel Lite Studio V5 ZIP](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Studio_V5.zip)
+- [Lam Panel GDS Viewer ZIP](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Lam_Panel_GDS_Viewer.zip)
+- [All tools: offline bundle](https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Panel_Lite_Tools_Offline.zip)
 
-保留 25 MB、100,000 展开元素、1,000,000 顶点、64 层引用、20 秒解析限制。循环/缺失引用、非法记录、STRANS 绝对角度/倍率仍明确拒绝；NODE/BOX 等仍返回原版警告。不宣称 OASIS 支持，不将 Label 字体或层叠示意当成物理求解。
+Extract the ZIP to a writable folder before starting it. Do not run the tools from inside the ZIP. Paths containing Unicode characters, spaces, and parentheses are supported.
 
-浏览器运行时：CPython 3.13.2、gdstk 1.0.2、NumPy 2.2.5、Shapely 2.0.7 / GEOS 3.12.1，Pyodide ABI 2025_0。资源来自 Pyodide 0.28.2 官方发行文件，其 lock 的版本字段报告 0.28.0.dev0，BUILD-MANIFEST 如实记录；ABI 和实际加载已验证。
+- **Standalone Preprocessor / Studio packages:** install Python, then run `START.bat`. The Preprocessor's worker requires HTTP; opening `index.html` directly is not supported.
+- **GDS / combined bundle, native local mode:** use Windows x64 with Python 3.14 x64. Run `SETUP_GDS.bat`, then `START.bat`. The included Windows wheels support offline installation with `--no-index`. Python itself is not bundled.
+- **GDS / combined bundle, browser mode:** run `START_BROWSER.bat`. Python's standard library serves static files, while the browser's WebAssembly worker handles GDS parsing. This mode does not require installing GDS Python dependencies, but Python is still needed to start the static server.
+- The local service binds to `127.0.0.1:8765` and serves the extracted folder. Stop it with **Ctrl+C**. If the port is occupied, use `python server.py 8766`; set `PANEL_BROWSER_ONLY=1` first when using browser mode.
+- Native Python mode stores successfully imported layouts in `runtime/gds-viewer/storage`. These files can be removed after stopping the service. Browser mode keeps the current layout in memory; refreshing the page clears it.
+- Standalone packages show only their included tool; the combined bundle contains all three. Packages do not recursively include the downloads folder. Local package validation was performed on Windows x64 with Chrome.
 
-稳定本地基准：CPython 3.14.5、gdstk 1.0.2、NumPy 2.5.5、Shapely 2.2.0 / GEOS 3.14.1。两版 parser.py 完全一致。完整 gdstk 包装层和 C++ 源码来自上游 v1.0.2，用官方 Emscripten 4.0.9 编译，没有替代 GDS 解析器。
+The offline ZIPs remain the rc2 release and may differ from the latest online interface and parser limits.
 
-23 个合成输入的全部字段、几何坐标和面积对照通过，数值差异不超过 1e-12，未放宽原断言。涵盖单位、层级/阵列/变换、Path、孔洞与并集、非法拓扑修复及错误输入。原有 16 项 GDS 浏览器检查通过；另验证导入失败后的旧文件恢复、大小/扩展名检查和 1,800 多边形处理时主线程响应。版本不同，不对所有未经测试版图作数值等价保证。
+## GDS support and limits
 
-## 保留与验证
+The viewer retains GDSII unit conversion, layer/datatype and label/texttype grouping, cell hierarchies, SREF/AREF references, reflection/rotation/scaling, paths, polygons and holes, zoom/pan/measurement, and 3D layer-stack configuration.
 
-预处理器四个 JS 文件与 a81b5528381bc28c670ff604344b287ae93fdd18 一致。Studio 原 HTML 逐字节保留，使用独立导航外壳；交互修复回归 17/17 通过。没有新增 ImageJ 移植或修改 Flow/ImageJ 计算。
+### Current online viewer
 
-源码验证证据在 validation；REPORT.md 保留原 rc1 记录，浏览器版见 REPORT_RC2.md。下载清单是 downloads/manifest.json；浏览器构建版本/校验见 tools/gds-viewer/BUILD-MANIFEST.json。
+- Maximum file size: **25 MB**.
+- Maximum expanded elements: **100,000**.
+- Maximum expanded vertices: **10,000,000**.
+- Maximum reference depth: **64**.
+- Parsing time limit: **20 seconds**, excluding initial runtime loading.
+- Large layouts use shared contours and placement coordinates. Very small contours use overview markers; zooming restores the original outlines and holes.
+- Union area for large layouts is explicitly marked **not computed**; the sum of shape areas is retained.
+- The 3D preview has a separate budget of **2,000,000 estimated contour vertices**. Exceeding it returns to 2D; select a smaller cell or configure fewer stack layers.
 
-## 更新、打包与部署
+The original rc2 offline viewer used a **1,000,000-vertex** limit. Later online updates include large-layout support and the multilingual interface.
 
-1. 新增工具主要添加 tools/<id>/、tools-config.js 条目和返回 ../../ 导航；独立包再扩展 scripts/package.py 的 TOOLS 映射。
-2. `python scripts/package.py` 白名单生成同版本四包及 SHA-256，排除 storage、缓存、凭据、测试数据和 downloads；相同输入可重复生成相同 ZIP。
-3. `python scripts/site.py` 整理 dist/site，仅含网页程序和浏览器必要资源。四包走公开 Release，不把 Windows wheel / ZIP 加入 Pages Git 历史。
-4. 将四包上传对应 Release，提交 dist/site 文件；保留旧版 Release 以便回退。
-5. Actions → **Deploy Panel Lite Tools → Run workflow → main** 发布；Pages Source 为 GitHub Actions。工作流采用 GitHub 官方静态 actions 并使用程序文件白名单，没有关闭保护规则或 HTTPS。
-6. 检查工作流、线上 VERSION.json、三个实际流程和四个匿名 ZIP 下载/哈希，不能只验证提交成功。
+Cyclic or missing references, invalid records, and absolute angle/magnification STRANS flags are rejected explicitly. NODE/BOX and other incompletely supported records retain parser warnings. OASIS support is not claimed. GDS labels and layer-stack illustrations are not physical simulations.
 
-远端通过 Chrome 的 yuyuehai 会话网页提交，与本地开发提交属于不同历史；实际 SHA 见验证报告。第三方许可证在 THIRD-PARTY.md、vendor 和各 wheel 内，均保留。
+## Runtime and validation
+
+The browser runtime uses CPython 3.13.2, gdstk 1.0.2, NumPy 2.2.5, Shapely 2.0.7 / GEOS 3.12.1, and the Pyodide 2025_0 ABI. Assets originate from the Pyodide 0.28.2 distribution; its lock file reports `0.28.0.dev0`, as recorded in the build manifest. The original gdstk wrapper and C++ sources come from upstream v1.0.2 and were built with Emscripten 4.0.9.
+
+The rc2 native comparison environment used CPython 3.14.5, gdstk 1.0.2, NumPy 2.5.5, and Shapely 2.2.0 / GEOS 3.14.1. Its 23 synthetic parity cases covered units, hierarchies, arrays, transforms, paths, holes, unions, topology repair, and invalid input, with numerical differences no greater than `1e-12`. Those results describe the tested release and inputs, rather than a guarantee for every layout.
+
+Later online updates were checked with actual browser parsing, multilingual state preservation, 2D measurement, 3D rendering, and large-layout compatibility. Image preprocessing remains limited to preprocessing; the existing Studio calculation modules are preserved.
+
+- [GDS WebAssembly build notes](docs/GDS_WASM_BUILD.md)
+- [Browser runtime build manifest](tools/gds-viewer/BUILD-MANIFEST.json)
+- [rc2 validation report](validation/REPORT_RC2.md)
+- [GDS Viewer instructions in three languages](tools/gds-viewer/README.md)
+
+Third-party licenses remain with the vendored files and runtime archives.
+
+## Maintenance and deployment
+
+1. Add tools under `tools/<id>/`, register their entries in `tools-config.js`, and provide navigation back to `../../`.
+2. The offline-release workspace uses `scripts/package.py` to create the four ZIP packages and SHA-256 checksums. Packaging excludes stored user files, caches, credentials, validation data, and nested downloads.
+3. Its `scripts/site.py` stages public application files under `dist/site`. ZIPs and Windows dependency wheels are distributed through GitHub Releases rather than the Pages file tree.
+4. Upload release assets and commit the intended public application files. Keep older releases available for rollback.
+5. Publish through **Actions → Deploy Panel Lite Tools → Run workflow → main**. GitHub Pages uses the existing GitHub Actions workflow and a public-file whitelist.
+6. Verify the deployment result, live files, tool workflows, and release downloads after publishing.
+
+Documentation-only changes to this README appear on the repository page immediately after commit and do not require redeploying the application website.
