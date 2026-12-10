@@ -39,7 +39,8 @@ for(const entry of messages){
   source+=entry[0].slice(start).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');patterns.push({regex:new RegExp('^'+source+'$'),names,entry});
  }
 }
-let lang='zh';try{const saved=localStorage.getItem('lam-panel-language');if(['zh','ja','en'].includes(saved))lang=saved}catch{}
+const defaultKey='lam-panel-language.defaultVersion',defaultVersion='english-primary-v2';
+let lang='en';try{if(localStorage.getItem(defaultKey)===defaultVersion){const saved=localStorage.getItem('lam-panel-language');if(['en','ja','zh'].includes(saved))lang=saved}else{localStorage.setItem('lam-panel-language','en');localStorage.setItem(defaultKey,defaultVersion)}}catch{}
 export function language(){return lang}
 export function t(source){
  if(typeof source!=='string'||lang==='zh')return source;
@@ -47,5 +48,5 @@ export function t(source){
  for(const p of patterns){const match=source.match(p.regex);if(match){const values=Object.fromEntries(p.names.map((name,i)=>[name,match[i+1]]));return p.entry[index].replace(/\{(\w+)\}/g,(_,name)=>name==='message'?t(values[name]):values[name])}}
  return source;
 }
-export function setLanguage(next){if(!['zh','ja','en'].includes(next))return;lang=next;try{localStorage.setItem('lam-panel-language',lang)}catch{}applyStatic()}
+export function setLanguage(next){if(!['zh','ja','en'].includes(next))return;lang=next;try{localStorage.setItem('lam-panel-language',lang);localStorage.setItem(defaultKey,defaultVersion)}catch{}applyStatic()}
 export function applyStatic(){document.documentElement.lang={zh:'zh-CN',ja:'ja',en:'en'}[lang];document.title='Lam panel GDS Viewer';document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));document.querySelector('#language').value=lang}

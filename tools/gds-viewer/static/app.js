@@ -1,5 +1,5 @@
 import {browserGDS} from '../bridge.js';
-import {t, language, setLanguage, applyStatic} from './i18n.js';
+import {t, language, setLanguage, applyStatic} from './i18n.js?v=english-primary-v2';
 const $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
 const state={data:null, layers:{}, stack:[], zoom:1,tx:0,ty:0,measure:false,points:[],mode:'2d',size:[1,1],three:null,busy:false};
 window.viewer=state;
