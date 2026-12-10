@@ -112,8 +112,19 @@ const PanelI18n=(()=>{
     '无效的灰度PNG尺寸或像素长度。':'invalidPng'
   };
   const storageKey='panelLite.interfaceLanguage';
-  let language='zh-CN';
-  try{const saved=localStorage.getItem(storageKey);if(Object.hasOwn(languages,saved))language=saved}catch(_){/* Storage can be disabled. Switching still works. */}
+  const defaultKey='panelLite.interfaceLanguage.defaultVersion';
+  const defaultVersion='english-primary-v1';
+  let language='en';
+  try{
+    if(localStorage.getItem(defaultKey)===defaultVersion){
+      const saved=localStorage.getItem(storageKey);
+      if(Object.hasOwn(languages,saved))language=saved;
+    }else{
+      // Apply the new English default once, then respect explicit language choices.
+      localStorage.setItem(storageKey,language);
+      localStorage.setItem(defaultKey,defaultVersion);
+    }
+  }catch(_){/* Storage can be disabled. English remains the default; switching still works. */}
   function t(key,params={}){
     const template=catalog[key]?.[languages[language]]??key;
     return template.replace(/\{(\w+)\}/g,(_,name)=>String(params[name]??'{'+name+'}'));
@@ -127,7 +138,7 @@ const PanelI18n=(()=>{
   function setLanguage(value){
     if(!Object.hasOwn(languages,value))return;
     language=value;
-    try{localStorage.setItem(storageKey,value)}catch(_){/* Optional preference only. */}
+    try{localStorage.setItem(storageKey,value);localStorage.setItem(defaultKey,defaultVersion)}catch(_){/* Optional preference only. */}
   }
   return Object.freeze({t,runtime,setLanguage,getLanguage:()=>language,catalog,languages});
 })();

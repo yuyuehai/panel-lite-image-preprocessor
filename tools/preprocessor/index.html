@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel Lite Image Preprocessor V2.2 · 网页版</title>
+<title>Panel Lite Image Preprocessor V2.2 · Web Edition</title>
 <style>
 :root{color-scheme:dark;font:14px/1.5 system-ui,sans-serif;color:#dfebe9;background:#101918;--line:#334541;--muted:#a5b9b4;--accent:#8fe4cb}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select,input[type=number]{color:inherit;border:1px solid #48605a;border-radius:6px;background:#22342f;padding:7px 9px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}button.primary{background:#32755e;border-color:#5faa8f;color:#fff;font-weight:650}button.active{background:#325c4e;border-color:var(--accent)}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 24px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}header small{color:var(--muted)}main{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 80px)}aside{padding:20px;border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 80px)}label{display:block;margin:13px 0 6px;color:#cadcd6;font-size:12px}label>select{display:block;width:100%;margin-top:5px}input[type=range]{width:100%;accent-color:var(--accent)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}.subtle{color:var(--muted);font-size:12px}.rule{height:1px;background:var(--line);margin:20px 0}.hint{font-size:12px;line-height:1.7;color:var(--muted)}.full{width:100%}.value{float:right;color:var(--accent);font-variant-numeric:tabular-nums}.check{display:flex;align-items:center;gap:6px;margin:10px 0}.check input{accent-color:var(--accent)}details{margin-top:12px;font-size:12px}summary{cursor:pointer;color:var(--muted)}details input[type=number]{min-width:0;width:80px}section{padding:18px 22px;min-width:0;display:flex;flex-direction:column;gap:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font-size:12px;padding:6px 10px}#canvasWrap{position:relative;flex:1;min-height:460px;background:#090f0d;border:1px solid var(--line);border-radius:9px;overflow:hidden}canvas{width:100%;height:100%;position:absolute;touch-action:none}.empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:80%;color:var(--muted);pointer-events:none}#status{min-height:48px;white-space:pre-wrap;font-size:13px;color:#c1d7cf;line-height:1.7}#imageInfo{font-variant-numeric:tabular-nums}#export{min-width:170px}@media(max-width:850px){main{grid-template-columns:1fr}aside{max-height:none;border-right:0;border-bottom:1px solid var(--line)}section{min-height:660px}header{padding:14px 18px}header small{display:none}}
@@ -14,44 +14,44 @@ header h1{min-width:0}.header-actions{display:flex;align-items:center;justify-co
 </style>
 </head>
 <body>
-<header><a href="../../" data-i18n="toolCenter" style="color:#8fe4cb;white-space:nowrap">← 工具中心</a><h1>Panel Lite <span class="subtle subtitle" data-i18n="subtitle">Image Preprocessor V2.2 · 网页版</span></h1><div class="header-actions"><small id="health" data-i18n="health">V2.2 · 本机浏览器处理 · 图片不上传</small><label class="language-control"><span class="sr-only" data-i18n="language">界面语言</span><select id="language" aria-label="界面语言" data-i18n-aria="language"><option value="zh-CN" lang="zh-CN">中文</option><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></label></div></header>
+<header><a href="../../" data-i18n="toolCenter" style="color:#8fe4cb;white-space:nowrap">← Tool Center</a><h1>Panel Lite <span class="subtle subtitle" data-i18n="subtitle">Image Preprocessor V2.2 · Web Edition</span></h1><div class="header-actions"><small id="health" data-i18n="health">V2.2 · Processed on your device · No image uploads</small><label class="language-control"><span class="sr-only" data-i18n="language">Interface language</span><select id="language" aria-label="Interface language" data-i18n-aria="language"><option value="en" lang="en" selected>English</option><option value="zh-CN" lang="zh-CN">中文</option><option value="ja" lang="ja">日本語</option></select></label></div></header>
 <main>
 <aside>
-  <button id="import" class="full" data-i18n="import">导入图片</button>
+  <button id="import" class="full" data-i18n="import">Import Image</button>
   <input id="files" type="file" accept="image/png,image/jpeg,image/bmp,image/webp" hidden>
   <div class="rule"></div>
-  <div class="row"><button id="reselect" data-i18n="reselect">重新选四角</button><button id="resetRoi" data-i18n="resetRoi">整图ROI</button></div>
-  <p class="hint" data-i18n="roiHint">在原图视图拖动四角。顺序为左上、右上、右下、左下。滚轮缩放，拖动画面平移。</p>
+  <div class="row"><button id="reselect" data-i18n="reselect">Reselect Corners</button><button id="resetRoi" data-i18n="resetRoi">Full Image ROI</button></div>
+  <p class="hint" data-i18n="roiHint">Drag the four corners in Original view: top left, top right, bottom right, bottom left. Scroll to zoom; drag the image to pan.</p>
   <div id="coords"></div>
   <div class="rule"></div>
-  <label><span data-i18n="processingMode">预处理模式</span><select id="processingMode" data-param><option value="geometry_phase" data-i18n="geometryMode">几何保持／相位归一化</option></select></label>
-  <p id="modeHint" class="hint" data-i18n="modeHint">共享百分位与MAD标准，多尺度结构保持。Phase模式采用DoG、LoG与梯度一致性。</p>
-  <div class="row"><label><span data-i18n="tileSize">切片大小</span><select id="tileSize" data-param><option>128</option><option selected>192</option><option>256</option><option>384</option></select></label><label><span data-i18n="overlap">重叠比例</span><select id="overlap" data-param><option value=".25">25%</option><option value=".5">50%</option><option value=".75" selected>75%</option></select></label></div>
-  <div id="step" class="subtle">切片步长 48 px · 处理比例 1.0</div>
-  <label for="backgroundRadius"><span data-i18n="backgroundRadius">背景半径</span> <output id="radiusValue" class="value">自动</output></label><input id="backgroundRadius" data-param type="number" min="0" max="768" step="1" value="0" aria-label="背景半径" data-i18n-aria="backgroundRadius"><p class="hint" data-i18n="radiusHint">0为自动，手动值单位为矫正后像素。自动背景尺度约为纹理周期的6倍。</p>
+  <label><span data-i18n="processingMode">Preprocessing Mode</span><select id="processingMode" data-param><option value="geometry_phase" data-i18n="geometryMode">Geometry-Preserving / Phase Normalization</option></select></label>
+  <p id="modeHint" class="hint" data-i18n="modeHint">Shared percentile and MAD references preserve structure across scales. Phase mode uses DoG, LoG and gradient consistency.</p>
+  <div class="row"><label><span data-i18n="tileSize">Tile Size</span><select id="tileSize" data-param><option>128</option><option selected>192</option><option>256</option><option>384</option></select></label><label><span data-i18n="overlap">Overlap</span><select id="overlap" data-param><option value=".25">25%</option><option value=".5">50%</option><option value=".75" selected>75%</option></select></label></div>
+  <div id="step" class="subtle">Tile Step 48 px · Processing Scale 1.0</div>
+  <label for="backgroundRadius"><span data-i18n="backgroundRadius">Background Radius</span> <output id="radiusValue" class="value">Auto</output></label><input id="backgroundRadius" data-param type="number" min="0" max="768" step="1" value="0" aria-label="Background Radius" data-i18n-aria="backgroundRadius"><p class="hint" data-i18n="radiusHint">0 selects automatic estimation. Manual values use rectified pixels. The automatic background scale is about 6 times the pattern pitch.</p>
   <div id="geometryControls">
-    <label><span data-i18n="grayPreservation">灰度保留</span> <output id="grayValue" class="value">45%</output><input id="grayPreservation" data-param type="range" min="0" max="1" step=".05" value=".45"></label>
-    <label><span data-i18n="structurePreservation">结构保留</span> <output id="structureValue" class="value">70%</output><input id="structurePreservation" data-param type="range" min="0" max="1" step=".05" value=".70"></label>
-    <label><span data-i18n="reflectionSuppression">反光抑制</span> <output id="reflectionValue" class="value">85%</output><input id="reflectionSuppression" data-param type="range" min="0" max="1" step=".05" value=".85"></label>
+    <label><span data-i18n="grayPreservation">Gray Preservation</span> <output id="grayValue" class="value">45%</output><input id="grayPreservation" data-param type="range" min="0" max="1" step=".05" value=".45"></label>
+    <label><span data-i18n="structurePreservation">Structure Preservation</span> <output id="structureValue" class="value">70%</output><input id="structurePreservation" data-param type="range" min="0" max="1" step=".05" value=".70"></label>
+    <label><span data-i18n="reflectionSuppression">Reflection Suppression</span> <output id="reflectionValue" class="value">85%</output><input id="reflectionSuppression" data-param type="range" min="0" max="1" step=".05" value=".85"></label>
   </div>
-  <label><span data-i18n="polarity">前景模式</span><select id="polarity" data-param><option value="bright" data-i18n="bright">亮色目标</option><option value="dark" data-i18n="dark">暗色目标</option></select></label>
-  <p class="hint" data-i18n="polarityHint">原照中的亮图案选亮色目标；白底深色图案选暗色目标。</p>
-  <label><span data-i18n="binarization">最终二值化</span><select id="thresholdMode" data-param><option value="manual" data-i18n="globalThreshold">全局阈值</option><option value="adaptive" data-i18n="adaptiveThreshold">自适应阈值（完整融合图）</option></select></label>
-  <label><span data-i18n="finalThreshold">最终阈值</span> <output id="thresholdValue" class="value">128</output><input id="threshold" data-param type="range" min="0" max="255" value="128"></label>
-  <div id="adaptiveControls" hidden><label><span data-i18n="adaptiveRadius">自适应半径</span> <input id="adaptiveRadius" data-param type="number" min="2" max="64" value="16"></label><label><span data-i18n="adaptiveOffset">自适应偏移</span> <input id="adaptiveOffset" data-param type="number" min="0" max="64" value="10"></label></div>
-  <label class="check"><input id="invert" data-param type="checkbox"><span data-i18n="invert">反转（最终二值图）</span></label>
-  <p class="hint" data-i18n="outputHint">默认输出连续灰度图。反光只抑制，信息不足保留灰色或原始可见的低对比度。最终阈值只作用于二值图。</p>
-  <button id="process" class="primary full" data-i18n="process">处理 · 从原图重建</button>
+  <label><span data-i18n="polarity">Target Polarity</span><select id="polarity" data-param><option value="bright" data-i18n="bright">Bright Target</option><option value="dark" data-i18n="dark">Dark Target</option></select></label>
+  <p class="hint" data-i18n="polarityHint">Choose Bright Target for bright patterns in the source; choose Dark Target for dark patterns on a white background.</p>
+  <label><span data-i18n="binarization">Final Binarization</span><select id="thresholdMode" data-param><option value="manual" data-i18n="globalThreshold">Global Threshold</option><option value="adaptive" data-i18n="adaptiveThreshold">Adaptive Threshold (Full Fused Image)</option></select></label>
+  <label><span data-i18n="finalThreshold">Final Threshold</span> <output id="thresholdValue" class="value">128</output><input id="threshold" data-param type="range" min="0" max="255" value="128"></label>
+  <div id="adaptiveControls" hidden><label><span data-i18n="adaptiveRadius">Adaptive Radius</span> <input id="adaptiveRadius" data-param type="number" min="2" max="64" value="16"></label><label><span data-i18n="adaptiveOffset">Adaptive Offset</span> <input id="adaptiveOffset" data-param type="number" min="0" max="64" value="10"></label></div>
+  <label class="check"><input id="invert" data-param type="checkbox"><span data-i18n="invert">Invert (Final Binary)</span></label>
+  <p class="hint" data-i18n="outputHint">Continuous grayscale is the default. Reflections are suppressed; uncertain regions retain gray or visible low contrast. The final threshold affects only Binary.</p>
+  <button id="process" class="primary full" data-i18n="process">Process · Rebuild from Original</button>
 </aside>
 <section>
-  <div class="toolbar"><div class="tabs" role="group" aria-label="图片视图" data-i18n-aria="imageViews"><button data-view="original" class="active" data-i18n="original">原图</button><button data-view="grayscale" data-i18n="processed">处理图</button><button data-view="binary" data-i18n="binary">二值图</button></div><button id="fit" data-i18n="fit">适合窗口</button></div>
-  <div id="canvasWrap"><canvas id="canvas" aria-label="原图四角ROI与当前最终图片" data-i18n-aria="canvasLabel"></canvas><div id="empty" class="empty"><span data-i18n="empty">导入图片，选择四角ROI</span><br><span class="subtle" data-i18n="localHint">直接导入图片 · 全部在本机处理</span></div></div>
-  <div class="toolbar"><span id="imageInfo" class="subtle">尚未导入图片</span><button id="export" class="primary" data-i18n="export" disabled>输出当前图片</button></div>
-  <div id="status" role="status">192像素切片、75%重叠。每次Process从原始导入图片开始，只输出当前最终图片。</div>
+  <div class="toolbar"><div class="tabs" role="group" aria-label="Image Views" data-i18n-aria="imageViews"><button data-view="original" class="active" data-i18n="original">Original</button><button data-view="grayscale" data-i18n="processed">Processed</button><button data-view="binary" data-i18n="binary">Binary</button></div><button id="fit" data-i18n="fit">Fit to Window</button></div>
+  <div id="canvasWrap"><canvas id="canvas" aria-label="Original four-corner ROI and current final image" data-i18n-aria="canvasLabel"></canvas><div id="empty" class="empty"><span data-i18n="empty">Import an image and select the four-corner ROI</span><br><span class="subtle" data-i18n="localHint">Import directly · Everything runs on your device</span></div></div>
+  <div class="toolbar"><span id="imageInfo" class="subtle">No image imported</span><button id="export" class="primary" data-i18n="export" disabled>Export Current Image</button></div>
+  <div id="status" role="status">192 px tiles, 75% overlap. Each run starts from the original import; only the current final image is exported.</div>
 </section>
 </main>
 <script src="./png.js"></script>
-<script src="./i18n.js"></script>
+<script src="./i18n.js?v=english-primary-v1"></script>
 <script src="./app.js"></script>
 </body>
 </html>
