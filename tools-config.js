@@ -22,8 +22,8 @@ window.PANEL_TOOLS=[
   {
     "id": "gds-viewer",
     "name": "Lam Panel GDS Viewer",
-    "version": "Browser edition · English / Japanese / Chinese",
-    "description": "Parse GDSII with upstream gdstk in a browser worker. Explore cell hierarchies, layers, 2D measurements and 3D stacks. Language switching preserves the layout and view; files stay on your device.",
+    "version": "Browser edition · 2026.12.13",
+    "description": "GDSII / OASIS / gzip import with local browser parsing, cell hierarchies, layers, 2D measurement and 3D stacks.",
     "url": "tools/gds-viewer/",
     "download": "https://github.com/yuyuehai/panel-lite-image-preprocessor/releases/download/v2026.12.08-rc2/Lam_Panel_GDS_Viewer.zip",
     "available": true,

@@ -12,7 +12,7 @@ The downloadable offline release is **2026.12.08-rc2**. Online interface updates
 |---|---|---|
 | Image Preprocessor V2.2 | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/preprocessor/) | Four-corner ROI selection, perspective correction, image preprocessing, grayscale/binary views, and full-size, single-channel 8-bit PNG export. |
 | Panel Lite Studio V5 InteractionFixed | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/studio-v5/) | The existing analysis workspace, canvas interaction, and project import/export. Its original application HTML is preserved inside a separate navigation shell. |
-| Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII parsing with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
+| Lam Panel GDS Viewer | [Launch](https://yuyuehai.github.io/panel-lite-image-preprocessor/tools/gds-viewer/) | GDSII / OASIS / gzip import with upstream gdstk in a browser worker, cell hierarchies, layers, 2D layouts and measurements, 3D layer stacks, and stack-configuration import/export. |
 
 The online tools require no Python installation, GitHub sign-in, or local computation server. Application resources are hosted on the same site, without an external CDN, application telemetry, or a remote file-upload service. The GDS Viewer downloads its WebAssembly runtime on first use; layout bytes are processed in the browser worker.
 
@@ -63,7 +63,7 @@ The viewer retains GDSII unit conversion, layer/datatype and label/texttype grou
 
 The original rc2 offline viewer used a **1,000,000-vertex** limit. Later online updates include large-layout support and the multilingual interface.
 
-Cyclic or missing references, invalid records, and absolute angle/magnification STRANS flags are rejected explicitly. NODE/BOX and other incompletely supported records retain parser warnings. OASIS support is not claimed. GDS labels and layer-stack illustrations are not physical simulations.
+Cyclic or missing references, invalid records, NODE/TEXTNODE geometry, and absolute angle/magnification STRANS flags are rejected explicitly. BOX/BOXTYPE are read by gdstk. GDSII and OASIS are selected by file signature; gzip is decompressed locally with the same 25 MB decompressed-size limit. ZIP archives must be extracted first. GDS labels and layer-stack illustrations are not physical simulations.
 
 ## Runtime and validation
 
@@ -90,3 +90,12 @@ Third-party licenses remain with the vendored files and runtime archives.
 6. Verify the deployment result, live files, tool workflows, and release downloads after publishing.
 
 Documentation-only changes to this README appear on the repository page immediately after commit and do not require redeploying the application website.
+
+
+## GDS Viewer update — 2026-12-13
+
+The online Viewer now accepts valid zero padding after ENDLIB, selects a drawable top cell by default, scopes hierarchy budgets to the selected cell, includes label anchors in Fit View bounds, and fits large coordinate ranges. Stage-specific errors distinguish read/format/parse/hierarchy/geometry failures from empty cells and render errors. Diagnostics include timing while preserving original parser tracebacks. Browser requests use a new asset version to avoid mixing cached old and new modules.
+
+Validated inputs include normal examples, zero-padded GDSII, multiple tops, arrays/transforms, gzip, OASIS, BOX/properties, holes, large coordinates, the original draft coupon (77,082 shapes), and the image-derived coupon (59,821 shapes, 69 × 69 mm). Development comparison used KLayout 0.30.14 with default read options and aligned DBU, top cells, recursive bounds, layer/type counts and instances. The browser keeps layout bytes in its worker; no remote parsing/upload service was added. Existing 2D analysis, measurement, 3D limits and English/Japanese/Chinese selection remain available.
+
+The release ZIPs linked above remain version 2026.12.08-rc2; this update publishes the online application independently.

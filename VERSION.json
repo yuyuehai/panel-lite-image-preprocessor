@@ -1,7 +1,10 @@
 {
-  "version": "2026.12.08-rc2",
+  "version": "2026.12.13-gds-compat",
   "baseCommit": "a81b5528381bc28c670ff604344b287ae93fdd18",
   "previousCandidate": "44d4e233bfac66f0689c4c58e4a27fea830eed4a",
   "browserGDS": "gdstk 1.0.2 + Pyodide ABI 2025_0",
-  "status": "browser regression passed; awaiting public deployment verification"
+  "status": "GDS import compatibility update; production runtime dependencies unchanged",
+  "offlineRelease": "2026.12.08-rc2",
+  "sourceBaseCommit": "51c0941804ad789a617dafce89ba53ffc50449eb",
+  "updatedAt": "2026-12-13"
 }

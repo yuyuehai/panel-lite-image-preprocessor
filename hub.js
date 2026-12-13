@@ -27,8 +27,8 @@ const hubMessages={
   'description-preprocessor':['导入图片，设置四角ROI，进行透视矫正与图像预处理。切换灰度／二值结果并导出完整尺寸PNG。','画像を読み込み、四隅ROIを指定して透視補正と前処理を行います。階調・二値画像を切り替え、原寸のPNGを保存できます。','Import an image, select its four-corner ROI, and apply perspective correction and preprocessing. Switch grayscale or binary results and export a full-size PNG.'],
   'version-studio-v5':['V5 · 交互修正版','V5 · 操作改善版','V5 · InteractionFixed'],
   'description-studio-v5':['面板数据与图像分析工作区，提供画布交互、项目导入导出，以及现有Flow Analysis／ImageJ相关功能。','パネルデータと画像の解析用ワークスペースです。キャンバス操作、プロジェクトの入出力、既存のFlow Analysis／ImageJ関連機能を利用できます。','A workspace for panel data and image analysis, with canvas interaction, project import/export, and the existing Flow Analysis / ImageJ features.'],
-  'version-gds-viewer':['浏览器版 · 中日英界面','ブラウザー版 · 中国語・日本語・英語','Browser edition · English / Japanese / Chinese'],
-  'description-gds-viewer':['在浏览器Worker中用原版gdstk解析GDSII，查看Cell层级、图层、二维测距和三维层叠。切换语言保留版图及视角，文件不上传。','ブラウザーWorker内のgdstkでGDSIIを解析します。セル階層、レイヤー、2D測距、3D積層を表示し、言語を切り替えてもレイアウトと視点を保持します。ファイルは送信されません。','Parse GDSII with upstream gdstk in a browser worker. Explore cell hierarchies, layers, 2D measurements and 3D stacks. Language switching preserves the layout and view; files stay on your device.'],
+  'version-gds-viewer':['浏览器版 · 2026.12.13','ブラウザー版 · 2026.12.13','Browser edition · 2026.12.13'],
+  'description-gds-viewer':['在浏览器Worker中用原版gdstk解析GDSII / OASIS / gzip，查看Cell层级、图层、二维测距和三维层叠。切换语言保留版图及视角，文件不上传。','ブラウザーWorker内のgdstkでGDSII / OASIS / gzipを解析します。セル階層、レイヤー、2D測距、3D積層を表示し、言語を切り替えてもレイアウトと視点を保持します。ファイルは送信されません。','Parse GDSII / OASIS / gzip with upstream gdstk in a browser worker. Explore cell hierarchies, layers, 2D measurements and 3D stacks. Language switching preserves the layout and view; files stay on your device.'],
   meta:['Lam Panel 工具中心：图片预处理、Studio V5 与 GDS Viewer。','Lam Panel ツール一覧：画像前処理、Studio V5、GDS Viewer。','Lam Panel tools: Image Preprocessor, Studio V5 and GDS Viewer.']
 };
 const hubDefaultKey='lam-panel-language.defaultVersion';
