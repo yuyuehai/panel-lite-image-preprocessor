@@ -1,6 +1,6 @@
 {
   "application": "Lam Panel GDS Viewer browser edition",
-  "version": "2026.12.08-rc2",
+  "version": "2026.12.13-gds-compat",
   "gdstk": {
     "version": "1.0.2",
     "upstreamCommit": "ee9c2b21bfbacb5bccf0cd9a67328c531aa58ee9",
@@ -23,7 +23,7 @@
     "shapely": "2.2.0",
     "geos": "3.14.1"
   },
-  "parserSha256": "1f546466199264c350633517743ec4d8342355d13ebad319099ead2b06acb4ab",
+  "parserSha256": "739279f30c6549249f1cea29449b85e1f72aba2e22e2013565b7f14c8e4898af",
   "files": {
     "gdstk-1.0.2-cp313-cp313-pyodide_2025_0_wasm32.whl": {
       "bytes": 321558,
@@ -61,5 +61,7 @@
       "bytes": 34114,
       "sha256": "8a45ef218e9c016e2666ff1a4a493c8896786bf931cab1dce3d0f5327f06506c"
     }
-  }
+  },
+  "sourceBaseCommit": "51c0941804ad789a617dafce89ba53ffc50449eb",
+  "updatedAt": "2026-12-13"
 }

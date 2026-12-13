@@ -15,7 +15,7 @@ async function initialize(){
     const response=await fetch(base+'gdstk-1.0.2-cp313-cp313-pyodide_2025_0_wasm32.whl');
     if(!response.ok)throw Error('gdstk 浏览器依赖加载失败');
     py.unpackArchive(await response.arrayBuffer(),'zip',{extractDir:'/lib/python3.13/site-packages'});
-    const parser=await fetch(new URL('./parser.py',self.location.href));
+    const parser=await fetch(new URL('./parser.py?v=gds-compat-20261213',self.location.href));
     if(!parser.ok)throw Error('原版解析模块加载失败');
     py.FS.writeFile('/panel_parser.py',await parser.text());
     const info=JSON.parse(await py.runPythonAsync(`import sys,json,gdstk,shapely,numpy
@@ -27,7 +27,9 @@ json.dumps({'python':sys.version.split()[0],'gdstk':gdstk.__version__,'shapely':
   })();
   return runtimePromise;
 }
-self.onmessage=async({data})=>{
+let queue=Promise.resolve();
+self.onmessage=({data})=>{queue=queue.then(()=>handle(data))};
+async function handle(data){
   try{
     if(data.type==='init'){await initialize();return}
     await initialize();
@@ -45,6 +47,7 @@ self.onmessage=async({data})=>{
     Object.assign(out,currentFile);
     self.postMessage({type:'result',requestId:data.requestId,data:out});
   }catch(error){
+    console.error(error);
     try{py?.FS.unlink('/candidate.gds')}catch{}
     let message=String(error.message||error);
     const validation=message.match(/(?:^|\n)(?:ValueError|RuntimeError): ([^\n]+)\s*$/);

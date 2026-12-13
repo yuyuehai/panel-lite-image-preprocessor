@@ -29,3 +29,8 @@ Language switching preserves the layout, layer visibility/colors/opacity, measur
 Parsing runs inside a browser WebAssembly worker. No Python installation is required, and layout files are not uploaded to a remote parsing service. The first use downloads runtime files from this site.
 
 Large layouts share contour geometry; zooming reveals the original outlines. Their union area is explicitly marked as not computed. Exceeding the 3D budget returns to 2D; choose a smaller cell. The downloadable offline package is version 2026.12.08-rc2 and is released separately from online interface updates.
+
+
+## 2026-12-11 compatibility update
+
+The local worker now identifies GDSII/OASIS by file signature and accepts gzip with a bounded local decompression step. ENDLIB zero padding is accepted; nonzero trailing bytes remain an error. The default cell skips empty top cells when another drawable top exists. Current-cell limits do not reject unrelated cells. Empty geometry and rendering failures have explicit status messages; parser errors include the stage, timing and original cause. NODE/TEXTNODE and absolute STRANS remain explicitly unsupported. Existing offline runtime assets, geometry analysis and resource limits are retained. Full original coupon, minimum fixtures, KLayout comparison and Canvas interaction evidence are in the source project's `validation/import-compat/` directory.
