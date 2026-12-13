@@ -31,6 +31,10 @@ export const messages = [
 ["文件不存在，请重新导入 GDSII", "ファイルがありません。GDSII を読み込み直してください", "File not found; import the GDSII file again"],
 ["校验 / 展开引用与阵列 / 修复几何拓扑…", "検証 / 参照と配列の展開 / 形状トポロジーの修復中…", "Validating, expanding references and arrays, and repairing geometry topology…"]
 ];
+messages.push(['读取失败','読み込み失敗','Read failed'],['渲染失败','描画失敗','Rendering failed'],['没有可显示图形','表示可能な図形がありません','No displayable geometry']);
+messages.push(['读取','読み込み','Read'],['格式识别','形式判定','Format detection'],['解析','解析','Parse'],['层级','階層','Hierarchy'],['展开','展開','Expansion'],['几何转换','図形変換','Geometry conversion'],['数据传输准备','データ転送準備','Transfer preparation'],['{stage}完成：{milliseconds} ms','{stage}完了：{milliseconds} ms','{stage} complete: {milliseconds} ms']);
+messages.push(['响应读取完成：{milliseconds} ms','応答読み込み完了：{milliseconds} ms','Response read complete: {milliseconds} ms'],['渲染提交完成：{milliseconds} ms','描画送信完了：{milliseconds} ms','Render submitted: {milliseconds} ms']);
+messages.push(['响应读取','応答読み込み','Response read'],['渲染提交','描画送信','Render submission']);
 const exact=new Map(),patterns=[];
 for(const entry of messages){
  if(!entry[0].includes('{'))exact.set(entry[0],entry);
@@ -45,7 +49,7 @@ export function language(){return lang}
 export function t(source){
  if(typeof source!=='string'||lang==='zh')return source;
  const index=lang==='ja'?1:2,entry=exact.get(source);if(entry)return entry[index];
- for(const p of patterns){const match=source.match(p.regex);if(match){const values=Object.fromEntries(p.names.map((name,i)=>[name,match[i+1]]));return p.entry[index].replace(/\{(\w+)\}/g,(_,name)=>name==='message'?t(values[name]):values[name])}}
+ for(const p of patterns){const match=source.match(p.regex);if(match){const values=Object.fromEntries(p.names.map((name,i)=>[name,match[i+1]]));return p.entry[index].replace(/\{(\w+)\}/g,(_,name)=>['message','stage'].includes(name)?t(values[name]):values[name])}}
  return source;
 }
 export function setLanguage(next){if(!['zh','ja','en'].includes(next))return;lang=next;try{localStorage.setItem('lam-panel-language',lang);localStorage.setItem(defaultKey,defaultVersion)}catch{}applyStatic()}
